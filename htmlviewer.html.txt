@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <style>
+        /* Configuración General - Todo Rosado */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffdae9; /* Rosa pastel */
+            color: #b03060; /* Rosa oscuro/vino para lectura */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* Menú de Botones Superior */
+        nav {
+            background-color: #ffb6c1; /* Rosa claro */
+            width: 100%;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: #ff69b4; /* Hot Pink */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff1493;
+            transform: scale(1.1);
+        }
+
+        /* Contenedor de Mensajes */
+        .content-container {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            max-width: 80%;
+            border: 3px dashed #ff69b4;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 2.5rem;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            font-size: 50px;
+            color: #ff1493;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-buttons">
+            <button onclick="showSection('inicio')">Eres todo para mí</button>
+            <button onclick="showSection('cuanto')">Cuánto te amo</button>
+            <button onclick="showSection('siempre')">Felices por siempre</button>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <div class="heart">❤</div>
+        <h1 id="titulo">Para el amor de mi vida</h1>
+        
+        <div id="inicio" class="section">
+            <p>"Nunca me dejas solo y se que siempre vas a estar conmigo y nunca te dejare solita a ti te amooooo amor"</p>
+        </div>
+
+        <div id="cuanto" class="section hidden">
+            <p>"te amooooo infinitamente no hay un número o cantidad imaginable para decirte cuánto te amooooo te amooooooooo mi amor"</p>
+        </div>
+
+        <div id="siempre" class="section hidden">
+            <p>"se que nosotros vamos a estar juntos por siempre y tendremos nuestra hermosa casita y amo saber que la carita tuya es la que voy a ver siempre que despierte"</p>
+        </div>
+        
+        <p style="font-size: 1rem; margin-top: 20px;">Valentina, eres mi universo entero ❤️</p>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconder todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            // Mostrar la seleccionada
+            const activeSection = document.getElementById(sectionId);
+            activeSection.classList.remove('hidden');
+            
+            // Efecto de suavidad
+            activeSection.style.animation = 'none';
+            activeSection.offsetHeight; /* trigger reflow */
+            activeSection.style.animation = null;
+        }
+    </script>
+
+</body>
+</html>
